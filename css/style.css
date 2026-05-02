@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050510;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#renderCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+#svgUI {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* SVG interactive elements */
+.svg-btn {
+    pointer-events: all;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.svg-btn:hover rect {
+    fill: url(#btnHover);
+}
+
+.svg-btn text {
+    pointer-events: none;
+    user-select: none;
+}
+
+.svg-panel {
+    pointer-events: all;
+}
+
+.svg-clickable {
+    pointer-events: all;
+    cursor: pointer;
+}
+
+/* Loading screen */
+#loadingScreen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #050510;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    color: #d4a843;
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: opacity 0.8s ease;
+}
+
+#loadingScreen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-bar-container {
+    width: 300px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    margin-top: 20px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #d4a843, #f0c862);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Scrollbar for move history */
+.move-list {
+    overflow-y: auto;
+    max-height: 400px;
+    scrollbar-width: thin;
+    scrollbar-color: #4a6fa5 transparent;
+}
+
+.move-list::-webkit-scrollbar {
+    width: 4px;
+}
+.move-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.move-list::-webkit-scrollbar-thumb {
+    background: #4a6fa5;
+    border-radius: 2px;
+}

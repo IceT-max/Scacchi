@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scacchi 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="renderCanvas"></canvas>
+    <svg id="svgUI" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="shadow">
+                <feDropShadow dx="2" dy="2" stdDeviation="4" flood-opacity="0.5"/>
+            </filter>
+            <linearGradient id="btnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#4a6fa5"/>
+                <stop offset="100%" style="stop-color:#2c4a7c"/>
+            </linearGradient>
+            <linearGradient id="btnHover" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#6a8fc5"/>
+                <stop offset="100%" style="stop-color:#4c6a9c"/>
+            </linearGradient>
+            <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:0.95"/>
+                <stop offset="100%" style="stop-color:#0d0d1a;stop-opacity:0.95"/>
+            </linearGradient>
+            <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#d4a843"/>
+                <stop offset="50%" style="stop-color:#f0c862"/>
+                <stop offset="100%" style="stop-color:#d4a843"/>
+            </linearGradient>
+        </defs>
+        <!-- Screens injected by ui-manager.js -->
+    </svg>
+
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="js/lib/zzfx.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/chess-engine.js"></script>
+    <script src="js/ai-engine.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
